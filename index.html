@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>For Malokty</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Dancing+Script:wght@500;600&family=Figtree:wght@500;600&family=Parisienne&display=swap">
+<style>
+:root{color-scheme:light;--ink:#5c0a2e;--rose:#d81e66;--pink:#ffc2d7;--blush:#ffe6ef}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow:hidden}
+section{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s,visibility 0s 1.2s}
+section.show{opacity:1;visibility:visible;transition:opacity 1.2s}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+/* 1: the line */
+#intro{display:grid;place-items:center;overflow:hidden}
+#line{position:relative;margin:0;padding:0 6vw;text-align:center;font-family:Amiri,serif;font-weight:700;font-size:clamp(20px,7.4vw,68px);line-height:2;opacity:0}
+#line span{display:block}
+#line .big{font-size:1.45em;line-height:1.8;color:var(--rose)}
+#line.in{animation:zin 4.6s cubic-bezier(.16,.7,.2,1) forwards}
+#line.out{animation:zout 1.5s cubic-bezier(.7,0,.9,.4) forwards}
+@keyframes zin{from{transform:scale(.06);opacity:0}35%{opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes zout{from{transform:scale(1);opacity:1}to{transform:scale(7);opacity:0}}
+
+/* 2: the PIN */
+#gate{overflow:hidden auto}
+section{overflow:hidden}
+.col{position:relative;min-height:100%;width:min(100%,430px);margin:auto;padding:16px 20px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1{margin:0;font:400 clamp(38px,10.5vw,52px)/1.1 Parisienne,cursive}
+.col p{margin:8px 0 0}
+#slots{display:flex;gap:16px;margin-top:22px}
+#slots svg{width:46px;height:42px;overflow:visible}
+#slots path{stroke:var(--rose);stroke-width:2;stroke-linejoin:round;fill:#fff}
+#slots .f{fill:var(--rose);transform:scale(0);transform-origin:16px 15px;transition:transform .45s cubic-bezier(.2,1.8,.4,1)}
+#slots .on .f{transform:scale(1)}
+#slots.no{animation:no .5s}
+@keyframes no{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+#msg{min-height:26px;margin-top:14px!important;font-weight:600}
+#pad{display:grid;grid-template-columns:repeat(3,72px);gap:10px 18px;margin-top:10px}
+#pad button{height:clamp(48px,8.6vh,62px);border-radius:32px;background:#fff;font-size:24px;font-weight:600;box-shadow:0 3px 0 #ef7fa9;transition:transform .1s,box-shadow .1s}
+#pad button:active{transform:translateY(3px);box-shadow:0 0 0 #ef7fa9}
+#pad .del{grid-column:3;font-size:16px}
+#pad .zero{grid-column:2}
+#help{min-height:84px;padding-top:16px;width:100%}
+#hintBtn{min-height:46px;padding:0 26px;border-radius:24px;background:var(--rose);color:#fff;font-weight:600;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+#hint{margin:0!important;padding:14px 20px;border-radius:20px;background:var(--rose);color:#fff;font-weight:600;animation:pop .5s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+[hidden]{display:none!important}
+
+/* 3: the bouquet */
+#heart{position:fixed;left:50%;top:53%;width:max(min(128vw,98vh),min(76vh,150vw));translate:-50% -50%;fill:var(--pink);animation:beat 3.2s ease-in-out infinite}
+@keyframes beat{0%,36%,100%{scale:1}12%{scale:1.025}20%{scale:1}28%{scale:1.018}}
+#gift canvas{position:absolute;left:0;top:0;width:100%;height:calc(100% - 78px);touch-action:none;cursor:grab}
+#gift canvas:active{cursor:grabbing}
+#gift h2{position:absolute;z-index:1;inset:max(3vh,14px) 0 auto;margin:0;text-align:center;pointer-events:none;font:400 clamp(38px,10vw,58px)/1.1 Parisienne,cursive}
+#flat{position:absolute;inset:18% 0 0;display:grid;place-items:center}
+#flat svg{width:min(80vw,60vh)}
+#sound{position:fixed;z-index:5;right:14px;bottom:14px;width:46px;height:46px;padding:11px;border-radius:50%;background:var(--blush);color:var(--rose);animation:pop .5s}
+#sound svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#sound .off,#sound.muted .on{display:none}#sound.muted .off{display:inline}
+#begin,#done,#back{position:absolute;z-index:1;left:50%;bottom:22px;translate:-50% 0;min-height:52px;padding:0 28px;white-space:nowrap;border-radius:26px;background:var(--rose);color:#fff;font-size:18px;font-weight:600;box-shadow:0 4px 0 #a30f49;animation:rise .9s cubic-bezier(.2,1.4,.4,1)}
+#begin:active,#done:active,#back:active{transform:translateY(3px);box-shadow:0 1px 0 #a30f49}
+@keyframes rise{from{transform:translateY(60px);opacity:0}}
+
+/* 0: the lace envelope */
+#cover{overflow:hidden}
+#unseal{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0;background:none;perspective:1500px;overflow:hidden}
+#unseal>*,.pocket svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.pocket{transition:transform 1.2s 1.15s cubic-bezier(.6,0,.7,.4)}
+.pocket .to{position:absolute;left:0;right:0;text-align:center;font:400 clamp(36px,10vw,60px)/1.2 Parisienne,cursive;color:var(--rose)}
+.pocket small{display:block;margin-top:10px;font:600 16px/1.4 Figtree,sans-serif;color:var(--ink);animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+.lace{transform-origin:top;filter:drop-shadow(0 5px 9px #b0315f59);transition:transform 1.3s .45s cubic-bezier(.5,0,.6,1),opacity .3s 1.4s}
+#unseal .wax{left:50%;top:50%;width:var(--wax);height:var(--wax);translate:-50% -50%;overflow:visible;filter:drop-shadow(0 5px 6px #6d0a3180);animation:beat 2.2s infinite}
+.wax g.half{transition:transform .8s cubic-bezier(.3,.1,.7,1),opacity .5s .3s}
+#cover.open .wax{animation:none}
+#cover.open .wax .l{transform:translate(-34px,46px) rotate(-38deg);opacity:0}
+#cover.open .wax .r{transform:translate(34px,52px) rotate(34deg);opacity:0}
+#cover.open .lace{transform:rotateX(165deg);opacity:0}
+#cover.open .pocket{transform:translateY(106%)}
+
+/* 4: the letter */
+#letter,.panel{display:grid;grid-template-rows:100%;place-items:center;padding:16px 0 92px}
+/* a day can continue below its words: each .panel fills the screen and #down leads to the next */
+#roll{height:100%;overflow:hidden}
+#roll.free{overflow:hidden auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+#roll::-webkit-scrollbar{display:none}
+.panel{height:100%;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always}
+.panel figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:22px;transition:transform 1s cubic-bezier(.2,1,.3,1),opacity .8s}
+.panel figure:not(.seen){opacity:0;transform:translateY(50px) scale(.9)}
+.panel figcaption{max-width:88vw;font:400 clamp(30px,8.5vw,44px)/1.2 Parisienne,cursive;color:var(--ink);text-align:center;text-wrap:balance}
+.panel img{display:block;box-sizing:border-box;width:auto;height:auto;max-width:min(88vw,640px);max-height:58vh;padding:10px;background:#fff;border:2px solid var(--rose);border-radius:14px;box-shadow:0 18px 50px #d81e6640}
+.panel img:only-child{max-height:68vh}
+.slip{box-sizing:border-box;width:min(84vw,400px);padding:clamp(18px,3.4vh,30px) clamp(22px,6vw,34px);background:#fff;border:2px solid var(--rose);outline:1px solid #f290b3;outline-offset:-8px;border-radius:14px;box-shadow:0 18px 50px #d81e6640;font:600 clamp(18px,2.7vh,23px)/1.55 "Dancing Script",cursive;color:var(--ink)}
+.slip ul{margin:0;padding:0;list-style:none}
+.slip li{display:flex;align-items:baseline;gap:8px}
+.slip i{flex:1;border-bottom:2px dotted #f290b3}
+.slip p{margin:.5em 0 0;padding-top:.5em;border-top:2px dashed #f290b3;text-align:center;color:var(--rose)}
+.last{width:min(88vw,520px);text-align:center;font-size:clamp(16px,2.6vh,23px);line-height:1.35}
+.last p{margin:0 0 .6em;padding:0;border:0;color:var(--ink)}
+.last p:last-child{margin:0}
+.last .love{margin:.2em 0 .1em;font:400 clamp(30px,8.5vw,44px)/1.25 Parisienne,cursive;color:var(--rose)}
+#down{position:absolute;z-index:1;left:50%;bottom:22px;margin-left:-27px;width:54px;height:54px;padding:13px;border-radius:50%;background:var(--rose);color:#fff;box-shadow:0 4px 0 #a30f49;animation:nod 1.6s ease-in-out infinite}
+#down svg{display:block;width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nod{50%{transform:translateY(9px)}}
+#env,.paper{grid-area:1/1}
+#env{position:relative;width:min(82vw,420px);aspect-ratio:3/2;padding:0;background:none;perspective:900px;transition:transform 1s cubic-bezier(.6,0,.8,.4),opacity .8s .2s}
+#letter.show #env{animation:arrive 1.3s cubic-bezier(.2,1.2,.4,1)}
+@keyframes arrive{from{transform:translateY(80vh) rotate(-14deg)}}
+#env i{position:absolute;inset:0;border-radius:10px}
+#env .back{background:#b92c63}
+#env .side,#env .low{z-index:2}
+#env .page{z-index:1;inset:6% 5% 8%;background:#fff;border-radius:6px;transition:transform 1s .75s cubic-bezier(.3,.8,.3,1)}
+#env .side{background:#f290b3;clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%)}
+#env .low{background:#ee7ba4;clip-path:polygon(0 100%,50% 46%,100% 100%)}
+#env .flap{background:#dd4f84;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s,background .8s,z-index 0s .4s;z-index:3}
+#env .seal{inset:44% auto auto 50%;width:23%;aspect-ratio:1;margin-left:-11.500%;z-index:4;transition:transform .4s,opacity .4s;animation:beat 1.6s infinite}
+#env .seal svg{width:100%;fill:var(--rose);stroke:#fff;stroke-width:1.500;overflow:visible}
+#env span{position:absolute;left:0;right:0;top:calc(100% + 18px);font-weight:600;font-size:18px;transition:opacity .3s}
+#letter.open #env .flap{transform:rotateX(180deg);background:#c93c73;z-index:0}
+#letter.open #env .seal{transform:scale(1.7);opacity:0}
+#letter.open #env .page{transform:translateY(-58%)}
+#letter.open #env span{opacity:0}
+#letter.read #env{transform:translateY(90vh);opacity:0;pointer-events:none}
+#sheet{visibility:hidden;opacity:0;transform:translateY(60px) scale(.6);transition:transform 1.1s cubic-bezier(.2,1,.3,1),opacity .6s}
+.paper{width:min(90vw,600px);max-height:100%;overflow:auto;scrollbar-width:thin;scrollbar-color:#f290b3 transparent;background:#fff;border:2px solid var(--rose);outline:1px solid #f290b3;outline-offset:-10px;border-radius:14px;padding:clamp(26px,5vw,46px);box-shadow:0 18px 50px #d81e6640;font:500 clamp(17px,min(4.6vw,2.6vh),24px)/1.4 "Dancing Script",cursive}
+#letter.read #sheet{visibility:visible;opacity:1;transform:none}
+.paper h2{margin:0 0 12px;font:400 clamp(32px,8.5vw,42px)/1.15 Parisienne,cursive;color:var(--rose)}
+.paper p{margin:0 0 .75em}
+.paper p:last-child{margin:0;color:var(--rose);font-weight:600}
+.paper b{font-weight:500;opacity:0}
+.paper.write b{animation:ink .7s calc(1s + var(--i)*.11s) forwards}
+.paper.all b{animation:none;opacity:1}
+#memory.show .paper{animation:unfold 1s cubic-bezier(.2,1,.3,1)}
+@keyframes unfold{from{transform:scale(.5) rotateX(50deg);opacity:0}}
+
+/* 5: the days */
+#calendar{overflow:hidden auto}
+#calendar .wrap{min-height:100%;width:min(100%,900px);margin:auto;padding:20px 18px 80px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+#calMsg{margin:6px 0 16px;min-height:26px;font-weight:600}
+#doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(88px,13.2vh,170px);gap:12px}
+@media(min-width:640px){#doors{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:clamp(130px,27vh,220px);gap:16px}}
+.door{position:relative;padding:0;border-radius:16px;background:#fff;perspective:800px;box-shadow:0 4px 0 #ef7fa9}
+.door:first-child,.door:last-child:nth-child(even){grid-column:span 2} /* an even number of days leaves a gap, so the last door fills it */
+.door span{position:absolute;inset:0;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.door .in{border:2px solid var(--rose);font-weight:600;font-size:17px;gap:6px}
+.door svg{width:38px;fill:var(--rose);animation:beat 1.8s infinite}
+.door .front{background:#fff;border:2px solid #f5a3c0;transform-origin:left;transition:transform 1s cubic-bezier(.5,0,.3,1);backface-visibility:hidden}
+.door .front::after{content:"";position:absolute;right:12px;bottom:12px;width:10px;height:10px;border-radius:50%;background:#f5a3c0}
+.door b{font:400 clamp(30px,4.8vh,46px)/1.15 Parisienne,cursive;color:var(--rose)}
+.door small{margin-top:8px;font-size:15px;font-weight:600}
+.door.ready .front{background:var(--rose);border-color:var(--rose);color:#fff}
+.door.ready b{color:#fff}
+.door.ready .front::after{background:#fff}
+.door.open .front{transform:rotateY(-125deg)}
+.door i{font-style:normal}
+.door.no{animation:no .5s}
+@keyframes ink{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  #cover *,#letter *,#memory *,.door *,.door,#begin{animation:none!important;transition:none!important}.paper b{opacity:1}
+  #line.in,#line.out{animation-name:fadeIn;animation-duration:1s}
+  #line.out{animation-direction:reverse}
+  #heart,#slots.no,#hintBtn,#hint{animation:none}#slots *{transition:none!important}
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+<svg id="heart" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C2 18 1 12 1 9a7.500 7.500 0 0 1 15-2 7.500 7.500 0 0 1 15 2c0 3-1 9-15 19Z"/></svg>
+<section id="cover" class="show" aria-label="An envelope">
+  <button id="unseal" aria-label="For Malokty. Tap to open"><span class="pocket"><svg aria-hidden="true"></svg><span class="to">For Malokty<small>Tap to open</small></span></span><svg class="lace" aria-hidden="true"></svg><svg class="wax" viewBox="-60 -60 120 120" aria-hidden="true"></svg></button>
+</section>
+<section id="intro" aria-label="Opening">
+  
+  <p id="line" lang="ar" dir="rtl"><span>وَإِنْ كَانَتِ الْأَقْدَارُ تُؤْخَذُ مِنَ الْأَفْوَاهِ</span><span class="big">فَهَلْ أُنَادِيكِ عُمْرِي؟</span></p>
+</section>
+
+<section id="gate" aria-label="Password">
+  
+  <div class="col">
+    <h1>Are you ready, Malokty?</h1>
+    <p>To start, you need to enter the password</p>
+    <div id="slots" role="img" aria-label="0 of 4 digits entered"></div>
+    <p id="msg" role="status"></p>
+    <div id="pad"></div>
+    <div id="help">
+      <button id="hintBtn" hidden>Need a hint, my love?</button>
+      <p id="hint" role="status" hidden>The first time we talked</p>
+    </div>
+  </div>
+</section>
+
+<section id="gift" aria-label="A bouquet of pink lilies"><h2>For you, Malokty</h2><button id="begin" hidden>Let's begin</button></section>
+
+<section id="letter" aria-label="A letter">
+  <button id="env"><i class="back"></i><i class="page"></i><i class="side"></i><i class="low"></i><i class="flap"></i><i class="seal"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 28C2 18 1 12 1 9a7.500 7.500 0 0 1 15-2 7.500 7.500 0 0 1 15 2c0 3-1 9-15 19Z"/></svg></i><span>Tap to open your letter</span></button>
+  <article class="paper" id="sheet" tabindex="-1">
+    <h2>My Malokty,</h2>
+    <p>I have searched for the right words, and I am still not sure where to begin. All I wanted was to create something simple, yet as special as you are. So let me take you on a journey through our days together. Some were difficult and some were beautiful, but what truly matters is that you are by my side today, reading this.</p>
+    <p>Before anything else, I want you to know how deeply I love you, and that I never want any distance between us. Were I to travel the whole world, I would never find another soul like yours.</p>
+    <p>I adore you, and I hope to share every day with you until my very last breath. You are all I have in this world: the one who helps me, supports me and encourages me in everything I do.</p>
+    <p>Please never let anything make you sad while I am here. Believe me, I would do the impossible just to see you smile.</p>
+  </article>
+  <button id="done" hidden>Are you finished?</button>
+</section>
+
+<section id="calendar" aria-label="Calendar">
+  <div class="wrap">
+    <h1>Our days together</h1>
+    <p id="calMsg" role="status">Tap a day to open it</p>
+    <div id="doors"></div>
+  </div>
+</section>
+
+<section id="memory" aria-label="A memory">
+  <div id="roll"><div class="panel"><article class="paper" id="page" tabindex="-1"></article></div></div>
+  <button id="down" aria-label="Scroll down" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12.500l7 7 7-7"/></svg></button>
+  <button id="back" hidden>Back to our days</button>
+</section>
+<audio id="song" src="our-song.mp3" preload="auto" loop></audio>
+<button id="sound" aria-label="Mute the music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="on" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="off" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+
+<script>
+{
+/* ---- Things you may want to change ---- */
+const PIN = '0626';
+const WRONG = ['Not this one, my love. Try again', 'Still not it, habibti. One more try', 'My heart is still locked'];
+const HOLD = 4200; // how long the Arabic line stays on screen, in ms
+
+/* The days. A day with text can be opened; a day without text stays closed. Put each paragraph in its own quotes. */
+const DAYS = [
+  {date: '24 June', text: [
+    'Our first day was the 24th of June. I texted you by pure coincidence, and it became the most beautiful coincidence of my life.',
+    'You were so much like me. Your words felt as if they were my own, and I kept wondering how that could even be possible. You suited me perfectly: the way I think, my mind, my dreams.',
+    'Then you sent me your picture, and you were beautiful.',
+    'I still remember our very first streak, at Buffalo Burger. Back then, I had no idea where the two of us were heading.'
+  ]},
+  {date: '16 July', text: [
+    'This was the day I saw you for the very first time. And as fate would have it, it was Buffalo Burger that brought us together once again.',
+    'The sunlight was falling on you, and your eyes were sparkling. Your outfit was beautiful, and your laugh was even more beautiful.',
+    'Perhaps, when we look back on it now, it was not our most perfect day. But to me, it was the first time I ever saw you... and not the last.'
+  ]},
+  {date: '20 July', text: [
+    'A day I still cannot fully understand... a day when everything seemed to go wrong.',
+    'I do not like to remember what I did, because if time ever took me back, I would not do it again. I could have handled it so much better, and perhaps then the words that were said that day would never have been said.',
+    'But it is behind us now. We found our way back to each other, we talked again, and we are still learning from our mistakes, together.'
+  ]},
+  {date: '11 October', text: [
+    'The second time in my life that I saw you. It was a strange day, and I do not think either of us had planned it.',
+    'You were standing on the pavement, and as I passed by, I could not take my eyes off you. Then we stopped, and we talked. Once again, your eyes were so beautiful.',
+    'I was nervous and afraid, and I did not know what had brought me there. But I could no longer hear the noise in my head. I grew calm, and my soul felt at peace.'
+  ], more: [
+    {title: 'The first thing that came to my mind', img: 'day4-song.jpg', w: 961, h: 930, alt: 'A lyrics card from the song Lelet Araq by Marwan Moussa'},
+    {title: 'A memory from that day', img: 'day4-note.jpg', w: 1600, h: 742, alt: 'A handwritten note with a heart: Bhbk ya Ahmody, 28/11/2026'}
+  ]},
+  {date: '25 October', text: [
+    'I love this day so much. You came up to me and said, “Come on, do something!” So I noticed your bag, and I told you it was pretty.',
+    'I still remember us standing there, and how nervous and afraid I was. You tried to help me, just as you do every single time.',
+    'I want to thank you for this day with all my heart. It is the day that brought me back to life and gave me back my soul. Without it, I do not know where I would be now, or what I would be doing.',
+    'It is one of the happiest days of my life, and I will remember it until the day I die. I tried to run away from you so many times. Thank you for never letting me go.'
+  ]},
+  {date: '2 November', text: [
+    'Our very first time going out, just the two of us. And we went for the food we both love the most: sushi.',
+    'I was so happy while we were eating. You had an interview that day, and I was so nervous, but I was so proud of you.',
+    'I am proud of you now just as I am every single time, and in my eyes you are truly something great.'
+  ], more: [
+    {title: 'I don’t have a photo of the food, but I have the order', order: [
+      ['Spicy Lemon', 6], ['Nigiri Salmon', 2], ['Tuna', 2], ['Town Corn', 4],
+      ['Royal Oshi', 4], ['Sunset Roll', 4], ['Town Crispy', 4], ['Philadelphia', 4]
+    ], note: 'Without avocado'}
+  ]},
+  {date: '12 December', text: [
+    'I used to come and see you once a week, but I wanted to see you every day, all the time. So I began to think about leaving my job and my home, just to be near you.',
+    'I still remember the day you texted me: “Send me your CV, quickly!” And I did it. I left the job I was used to, and I left my home, only to be by your side.',
+    'That was when I left my whole old life behind and decided that you would be my new one. A life with a better Ahmed: a good man, a calm man, and one who loves you so much.',
+    'I am so happy that I get to see you every day now. I have never once grown tired of you... and every day I see you truly feels like the very first day.'
+  ]},
+  {date: '16 December', text: [
+    'Our first birthday together. I was so happy with my gift. You put an incredible amount of effort into it, and you truly wore yourself out for me.',
+    'I got it one day early, and I was over the moon. On the day itself we were at work, and I was so happy, because I was spending that day with you.',
+    'Perhaps the end of the day was not the best. But having you there, and everything you did for me, can make anything beautiful.'
+  ], more: [
+    {title: 'Little things from that day', img: 'day8-keychains.jpg', w: 720, h: 1280, alt: 'Two matching keychains, one pink and one black, that form a heart when they are side by side'},
+    {img: 'day8-cake.jpg', w: 960, h: 1280, alt: 'A white birthday cake with red hearts and two hugging cats. It says: Happy Birthday Ahmody'},
+    {title: 'And this is only our beginning', words: [
+      'These were only eight of our days, and every one of them brought me closer to you.',
+      'Thank you for every laugh, for every time you helped me, and for never letting me go.',
+      'I do not know what the coming days will bring. I only know that I want to live them all with you.',
+      'And I wrote you “I love you” in a way that you can understand...'
+    ], sign: ['I love you, Malokty', 'Yours, Ahmody']},
+    {img: 'end-scan.jpg', w: 1280, h: 450, alt: '我爱你, I love you, written by hand in Chinese'}
+  ]}
+];
+
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const show = id => document.querySelectorAll('section').forEach(s => s.classList.toggle('show', s.id === id));
+
+/* flat lily, shown only if a phone cannot draw the 3D bouquet */
+let n = 0;
+const lily = (on, stem) => {
+  const g = 'g' + n++;
+  const petal = (a, w) => `<g class="p" style="--a:${a}deg"><path d="M0 0C${-w} -14 ${-w} -34 0 -48C${w} -34 ${w} -14 0 0Z" fill="url(#${g})"/><path d="M0 -4V-40" stroke="#c9185b" stroke-width="1" opacity=".55"/><path d="M-3 -15h.1M3 -18h.1M-3.500 -23h.1M3 -26h.1" stroke="#a80f49" stroke-width="1.700" stroke-linecap="round"/></g>`;
+  return `<svg class="lily ${on ? 'on' : ''}" viewBox="-50 -50 100 ${stem ? 118 : 100}" aria-hidden="true"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-48"><stop stop-color="#e23b78"/><stop offset="1" stop-color="#fff0f5"/></linearGradient></defs>
+  ${stem ? '<path d="M0 0C3 25 -3 45 0 68" stroke="#4f8a4c" stroke-width="4" fill="none"/><path d="M0 48C10 26 26 24 32 22C30 38 16 48 0 52Z" fill="#6aa55f"/>' : ''}
+  ${[180, 60, -60].map(a => petal(a, 15)).join('')}${[120, -120, 0].map(a => petal(a, 20)).join('')}
+  <g class="s">${[15, 75, 135, 195, 255, 315].map(a => `<g transform="rotate(${a})"><path d="M0 0V-17" stroke="#e9f2c4" stroke-width="1.500"/><ellipse cy="-18" rx="3.400" ry="1.700" fill="#8a3414"/></g>`).join('')}<circle r="3" fill="#dcebaa"/></g></svg>`;
+};
+const HEART = 'M16 28C2 18 1 12 1 9a7.500 7.500 0 0 1 15-2 7.500 7.500 0 0 1 15 2c0 3-1 9-15 19Z';
+$('#slots').innerHTML = `<svg viewBox="0 0 32 30"><path d="${HEART}"/><path class="f" d="${HEART}"/></svg>`.repeat(4);
+const slots = [...$('#slots').children];
+
+/* ---- music: fades in on her first tap (browsers block sound before that) ---- */
+const song = $('#song'), SOFT = .35, FULL = .8;
+let fading;
+const fade = (to, ms) => { // iPhones ignore volume changes and use the phone's own volume
+  clearInterval(fading);
+  const from = song.volume, t0 = Date.now();
+  fading = setInterval(() => {
+    const k = Math.min(1, (Date.now() - t0) / ms);
+    song.volume = from + (to - from) * k;
+    if (k === 1) clearInterval(fading);
+  }, 50);
+};
+let playing = false, level = SOFT;
+const music = () => {
+  if (playing) return;
+  playing = true;
+  song.volume = 0;
+  song.play().then(() => { $('#sound').hidden = false; fade(level, 3000); }, () => { playing = false; });
+};
+addEventListener('click', music);
+addEventListener('keydown', music);
+$('#sound').addEventListener('click', () => {
+  song.muted = !song.muted;
+  $('#sound').classList.toggle('muted', song.muted);
+  $('#sound').setAttribute('aria-label', song.muted ? 'Turn the music on' : 'Mute the music');
+});
+document.addEventListener('visibilitychange', () => { if (playing) document.hidden ? song.pause() : song.play().catch(() => {}); });
+
+/* ---- 0. the lace envelope, drawn to fit any screen ---- */
+const drawCover = () => {
+  const W = innerWidth, H = innerHeight, cx = W / 2, tip = H * .5, y0 = H * .09;
+  const len = Math.hypot(cx, tip - y0), dx = cx / len, dy = (tip - y0) / len, nx = dy, ny = -dx; // along the edge, and into the flap
+  const n = Math.round(len / Math.max(15, Math.min(24, W * .045))), step = len / n, R = step * .58;
+  const at = (t, off) => [dx * t + nx * off, y0 + dy * t + ny * off].map(v => +v.toFixed(1));
+  const dot = (t, off, rad, fill, more = '') => { const [x, y] = at(t, off); return `<circle cx="${x}" cy="${y}" r="${rad.toFixed(1)}" fill="${fill}" ${more}/>`; };
+  const turn = Math.atan2(dy, dx) * 180 / Math.PI;
+  const heart = (t, off, size) => { // pressed into the paper: a pale dent with a light lower lip
+    const [x, y] = at(t, off), k = size / 32;
+    if (x > cx - size * .75 || y < size * .7) return '';
+    return `<g transform="translate(${x} ${y}) rotate(${(turn - 90).toFixed(1)}) scale(${k.toFixed(2)}) translate(-16 -15)"><path d="${HEART}" fill="none" stroke="#fff" stroke-width="2.600" transform="translate(1.400 1.800)"/><path d="${HEART}" fill="#ffeaf1" stroke="#efa9c0" stroke-width="1.700"/></g>`;
+  };
+  const line = (off, extra) => { const [a, b] = at(-20, off), [c, d] = at(len, off); return `<path d="M${a} ${b}L${c} ${d}" fill="none" ${extra}/>`; };
+  let rim = '', art = '';
+  for (let i = 0; i <= n; i++) {
+    const t = i * step;
+    rim += dot(t, 0, R, '#fffdfd', 'stroke="#f3b9cb" stroke-width="1"');
+    art += dot(t, -R * .42, R * .3, '#f7a9c1') + dot(t + step / 2, R * .75, R * .17, '#f7a9c1');
+    if (i % 2) art += heart(t, R * 3.7, R * 2.1);
+    else art += dot(t, R * 3.7, R * .2, '#f3b0c6') + dot(t, R * 2.9, R * .13, '#f3b0c6') + dot(t, R * 4.5, R * .13, '#f3b0c6');
+    if (i % 4 === 2) art += heart(t, R * 8.4, R * 3.6);
+    if (i % 4 === 0) art += dot(t, R * 8.4, R * .28, '#f3b0c6') + dot(t, R * 7.2, R * .17, '#f3b0c6') + dot(t, R * 9.6, R * .17, '#f3b0c6');
+  }
+  art += line(R * 1.7, 'stroke="#f3b9cb" stroke-width="1.200"') + line(R * 5.7, 'stroke="#f3b9cb" stroke-width="2.200" stroke-linecap="round" stroke-dasharray="0 7"');
+  const both = g => g + `<g transform="matrix(-1 0 0 1 ${W} 0)">${g}</g>`;
+  $('.lace').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('.lace').innerHTML = `<defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#fff3f7"/><stop offset=".7" stop-color="#fffdfd"/></linearGradient><clipPath id="hc"><path d="M0 0H${cx}V${H}H0Z"/></clipPath></defs>${both(rim)}<path d="M0 0H${W}V${y0}L${cx} ${tip}L0 ${y0}Z" fill="url(#lg)"/>${both(`<g clip-path="url(#hc)">${art}</g>`)}`;
+  $('.pocket svg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('.pocket svg').innerHTML = `<defs><linearGradient id="pg" x2="0" y2="1"><stop stop-color="#ffd3e0"/><stop offset="1" stop-color="#ffe4ec"/></linearGradient><linearGradient id="sg"><stop stop-color="#ffc9d9"/><stop offset=".5" stop-color="#fbb4ca"/><stop offset="1" stop-color="#ffc9d9"/></linearGradient></defs>
+    <path d="M0 0H${W}V${H}H0Z" fill="url(#sg)"/><path d="M0 ${H}L${cx} ${H * .44}L${W} ${H}Z" fill="#c43f6c" opacity=".16" transform="translate(0 -5)"/><path d="M0 ${H}L${cx} ${H * .44}L${W} ${H}Z" fill="url(#pg)" stroke="#fff" stroke-width="1.500"/>`;
+  const wax = Math.max(104, Math.min(150, Math.min(W, H) * .3));
+  $('#unseal').style.setProperty('--wax', wax + 'px');
+  // low enough for the name to fit between the slanted folds
+  $('.to').style.top = Math.max(tip + wax / 2 + H * .05, W < H ? H * .75 : 0) + 'px';
+};
+{
+  let d = '';
+  for (let i = 0; i < 72; i++) { const a = i * Math.PI / 36, q = 51 + 2.4 * Math.sin(3 * a + .6) + 1.8 * Math.sin(5 * a + 2) + .9 * Math.sin(9 * a); d += (i ? 'L' : 'M') + (Math.cos(a) * q).toFixed(1) + ' ' + (Math.sin(a) * q).toFixed(1); }
+  const h = (dx, dy, more) => `<path transform="translate(${dx} ${dy}) scale(1.350) translate(-16 -15.500)" d="${HEART}" ${more}/>`;
+  const body = `<path d="${d}Z" fill="url(#wg)"/><path d="${d}Z" fill="none" stroke="#ff9dbd" stroke-opacity=".55" stroke-width="1.800" transform="scale(.950) translate(-.8 -1)"/>
+    <circle r="37" fill="url(#wi)"/><circle r="37" fill="none" stroke="#8e0f3d" stroke-width="2.200" transform="translate(-.6 -.8)"/><circle r="37" fill="none" stroke="#ff9dbd" stroke-opacity=".8" stroke-width="1.300" transform="translate(.8 1.100)"/>
+    ${h(1.2, 2.2, 'fill="#860c38"')}${h(-.6, -1, 'fill="#ff9dbd"')}${h(0, 0, 'fill="url(#wh)"')}`;
+  $('.wax').innerHTML = `<defs><radialGradient id="wg" cx=".35" cy=".28" r=".85"><stop stop-color="#f2648f"/><stop offset=".5" stop-color="#d42a64"/><stop offset="1" stop-color="#a01146"/></radialGradient><radialGradient id="wi" cx=".65" cy=".75" r=".9"><stop stop-color="#e04a7b"/><stop offset="1" stop-color="#b81a52"/></radialGradient><linearGradient id="wh" x2=".6" y2="1"><stop stop-color="#f2719a"/><stop offset="1" stop-color="#cc2a62"/></linearGradient>
+    <clipPath id="cl"><path d="M-70 -70H4L-5 -34L6 -12L-6 12L5 34L-3 70H-70Z"/></clipPath><clipPath id="cr"><path d="M70 -70H3.500L-5.500 -34L5.500 -12L-6.500 12L4.500 34L-3.500 70H70Z"/></clipPath></defs>
+    <g class="half l"><g clip-path="url(#cl)">${body}</g></g><g class="half r"><g clip-path="url(#cr)">${body}</g></g>`;
+}
+drawCover();
+addEventListener('resize', () => { if ($('#cover').classList.contains('show')) drawCover(); });
+
+/* ---- 1. the Arabic line ---- */
+let left = false;
+const leave = () => {
+  if (left) return;
+  left = true;
+  $('#line').className = 'out';
+  setTimeout(() => { show('gate'); setTimeout(prepare, 1300); }, 1000);
+};
+const start = () => { $('#line').className = 'in'; setTimeout(leave, (calm ? 1000 : 4600) + HOLD); };
+const amiri = Promise.race([document.fonts.load('700 40px Amiri', 'عمري'), new Promise(r => setTimeout(r, 2500))]).catch(() => {});
+$('#unseal').addEventListener('click', () => {
+  if ($('#cover').classList.contains('open')) return;
+  $('#cover').classList.add('open');
+  setTimeout(() => amiri.then(() => { show('intro'); start(); }), calm ? 0 : 2100);
+});
+
+/* ---- 2. the PIN ---- */
+let typed = '', wrong = 0, busy = false;
+$('#pad').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => `<button data-k="${d}">${d}</button>`).join('')
+  + '<button class="zero" data-k="0">0</button><button class="del" data-k="x">Delete</button>';
+const paint = () => {
+  slots.forEach((s, i) => s.classList.toggle('on', i < typed.length));
+  $('#slots').setAttribute('aria-label', typed.length + ' of 4 digits entered');
+};
+const press = k => {
+  if (busy || !$('#gate').classList.contains('show')) return;
+  if (k === 'x') typed = typed.slice(0, -1);
+  else if (typed.length < 4) { typed += k; $('#msg').textContent = ''; }
+  paint();
+  if (typed.length < 4) return;
+  busy = true;
+  setTimeout(typed === PIN ? open : refuse, 750);
+};
+const refuse = () => {
+  $('#msg').textContent = WRONG[Math.min(wrong, WRONG.length - 1)];
+  wrong++;
+  typed = '';
+  paint();
+  $('#slots').classList.add('no');
+  setTimeout(() => { $('#slots').classList.remove('no'); busy = false; }, 500);
+  if (wrong >= 3 && $('#hint').hidden) $('#hintBtn').hidden = false;
+};
+$('#pad').addEventListener('click', e => { const b = e.target.closest('button'); if (b) press(b.dataset.k); });
+addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (/^[0-9]$/.test(e.key)) press(e.key);
+  else if (e.key === 'Backspace') press('x');
+});
+$('#hintBtn').addEventListener('click', () => { $('#hintBtn').hidden = true; $('#hint').hidden = false; });
+
+/* ---- 3. the bouquet ---- */
+const lib = new Promise((ok, no) => {
+  const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload = ok; s.onerror = no;
+  document.head.append(s);
+});
+let ready;
+const prepare = () => ready ??= lib.then(bouquet).catch(err => {
+  console.error(err);
+  $('#gift canvas')?.remove();
+  $('#gift').insertAdjacentHTML('beforeend', `<div id="flat">${lily(true)}</div>`);
+  return () => {};
+});
+const open = async () => { const play = await prepare(); show('gift'); play(); setTimeout(() => $('#begin').hidden = false, 5000); level = FULL; if (playing) fade(FULL, 5000); };
+
+/* ---- 4. the letter ---- */
+// each word gets its place in line, so a page writes itself; its button appears at the end, or when the page is tapped
+const ink = paper => {
+  let i = 0;
+  paper.querySelectorAll('p').forEach(p => {
+    const words = p.textContent.split(' ');
+    p.textContent = '';
+    words.forEach(w => { const b = document.createElement('b'); b.style.setProperty('--i', i++); b.textContent = w; p.append(b, ' '); });
+  });
+};
+const written = paper => {
+  paper.classList.add('all');
+  if (paper.id === 'sheet') $('#done').hidden = false;
+  else { $('#roll').classList.add('free'); guide(); }
+};
+// on a day page: the arrow while there is more below, the way back at the end
+const guide = () => {
+  const roll = $('#roll'), end = roll.scrollTop + roll.clientHeight > roll.scrollHeight - 60;
+  $('#down').hidden = end;
+  $('#back').hidden = !end;
+};
+$('#roll').addEventListener('scroll', () => { if ($('#page').classList.contains('all')) guide(); });
+$('#down').addEventListener('click', () => $('#roll').scrollBy({top: $('#roll').clientHeight, behavior: calm ? 'auto' : 'smooth'}));
+const seen = new IntersectionObserver(list => list.forEach(e => { if (e.isIntersecting) e.target.firstChild.classList.add('seen'); }), {root: $('#roll'), threshold: .3});
+document.querySelectorAll('.paper').forEach(paper => {
+  paper.addEventListener('click', () => written(paper));
+  paper.addEventListener('animationstart', e => { if (e.target.tagName === 'B' && !paper.classList.contains('all')) e.target.scrollIntoView({block: 'nearest'}); });
+  paper.addEventListener('animationend', e => { if (e.target.tagName === 'B' && e.target.matches('p:last-child b:last-of-type')) written(paper); });
+});
+ink($('#sheet'));
+$('#begin').addEventListener('click', () => show('letter'));
+$('#env').addEventListener('click', () => {
+  if ($('#letter').classList.contains('open')) return;
+  $('#letter').classList.add('open');
+  setTimeout(() => { $('#letter').classList.add('read'); $('#sheet').classList.add('write'); $('#sheet').focus({preventScroll: true}); $('#env').disabled = true; if (calm) written($('#sheet')); }, calm ? 0 : 2000);
+});
+$('#done').addEventListener('click', () => show('calendar'));
+
+/* ---- 5. the days ---- */
+$('#doors').innerHTML = DAYS.map((d, i) => `<button class="door" data-i="${i}"><span class="in"><svg viewBox="0 0 32 30" aria-hidden="true"><path d="${HEART}"/></svg><i></i></span><span class="front"><b>Day ${i + 1}</b><small></small></span></button>`).join('');
+document.querySelectorAll('.door').forEach((door, i) => {
+  const d = DAYS[i], ready = d.text.length > 0;
+  door.classList.toggle('ready', ready);
+  door.querySelector('small').textContent = door.querySelector('i').textContent = d.date;
+  door.setAttribute('aria-label', `Day ${i + 1}${d.date ? ', ' + d.date : ''}${ready ? '' : ', still closed'}`);
+  door.addEventListener('click', () => {
+    if (!ready) {
+      $('#calMsg').textContent = `Day ${i + 1} is still wrapped, my love`;
+      door.classList.add('no');
+      setTimeout(() => door.classList.remove('no'), 500);
+      return;
+    }
+    const wait = door.classList.contains('open') || calm ? 0 : 1000;
+    door.classList.add('open');
+    setTimeout(() => {
+      const page = $('#page'), h = document.createElement('h2');
+      h.textContent = d.date || `Day ${i + 1}`;
+      page.className = 'paper';
+      page.replaceChildren(h, ...d.text.map(t => { const p = document.createElement('p'); p.textContent = t; return p; }));
+      page.scrollTop = 0;
+      const roll = $('#roll');
+      roll.classList.remove('free');
+      roll.querySelectorAll('.panel:not(:first-child)').forEach(p => p.remove());
+      (d.more || []).forEach(m => {
+        const panel = document.createElement('div'), fig = document.createElement('figure'), cap = document.createElement('figcaption');
+        panel.className = 'panel';
+        cap.textContent = m.title || '';
+        if (m.title) fig.append(cap);
+        if (m.words) {
+          const slip = document.createElement('div');
+          slip.className = 'slip last';
+          [...m.words, ...m.sign].forEach((t, k) => {
+            const p = document.createElement('p');
+            p.textContent = t;
+            if (k === m.words.length) p.className = 'love';
+            slip.append(p);
+          });
+          fig.append(slip);
+        } else if (m.order) {
+          const slip = document.createElement('div'), list = document.createElement('ul'), note = document.createElement('p');
+          slip.className = 'slip';
+          m.order.forEach(([name, count]) => {
+            const li = document.createElement('li'), a = document.createElement('span'), dots = document.createElement('i'), c = document.createElement('span');
+            a.textContent = name; c.textContent = count;
+            li.append(a, dots, c); list.append(li);
+          });
+          note.textContent = m.note;
+          slip.append(list, note);
+          fig.append(slip);
+        } else fig.append(Object.assign(new Image(m.w, m.h), {src: m.img, alt: m.alt}));
+        panel.append(fig);
+        roll.append(panel);
+        seen.observe(panel);
+      });
+      roll.scrollTop = 0;
+      $('#back').hidden = $('#down').hidden = true;
+      ink(page);
+      page.classList.add('write');
+      show('memory');
+      page.focus({preventScroll: true});
+      if (calm) written(page);
+    }, wait);
+  });
+});
+$('#back').addEventListener('click', () => { $('#calMsg').textContent = 'Tap a day to open it'; show('calendar'); });
+
+function bouquet() {
+  const T = THREE, V = (x, y, z) => new T.Vector3(x, y, z), PI = Math.PI, UP = V(0, 1, 0);
+  let seed = 11;
+  const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + seed / 2147483647 * (b - a); };
+  const renderer = new T.WebGLRenderer({antialias: true, alpha: true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const cv = renderer.domElement;
+  $('#gift').append(cv);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .1, 60), all = new T.Group();
+  scene.add(all, new T.HemisphereLight(0xffffff, 0xffdde7, .24));
+  const sun = new T.DirectionalLight(0xfff1e2, .82);
+  sun.position.set(-4, 8, 7);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, {left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20});
+  sun.shadow.normalBias = .025;
+  sun.shadow.radius = 4;
+  const rim = new T.DirectionalLight(0xff9cc4, .4);
+  rim.position.set(6, 3, -5);
+  const fill = new T.DirectionalLight(0xfff4f6, .2);
+  fill.position.set(1, -1, 8);
+  scene.add(sun, rim, fill);
+
+  // soft studio light all around, so petals and leaves pick up gentle reflections
+  {
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = 512; c.height = 256;
+    const g = x.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#f4f0f0'); g.addColorStop(.5, '#d9cbd0'); g.addColorStop(1, '#a88a93');
+    x.fillStyle = g; x.fillRect(0, 0, 512, 256); x.fillStyle = '#fff'; x.fillRect(60, 40, 90, 70); x.fillRect(330, 50, 60, 60);
+    const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.mapping = T.EquirectangularReflectionMapping;
+    const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; pm.dispose();
+  }
+
+  const mat = (color, o) => new T.MeshStandardMaterial({color: new T.Color(color).convertSRGBToLinear(), roughness: .65, side: T.DoubleSide, envMapIntensity: .75, ...o});
+  const add = (geo, m, to = all) => { const x = new T.Mesh(geo, m); x.castShadow = x.receiveShadow = true; to.add(x); return x; };
+  // surface from a function (u, v in 0..1) -> Vector3
+  const surf = (f, nu, nv) => {
+    const p = [], uv = [], ix = [];
+    for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
+      const q = f(i / nu, j / nv); p.push(q.x, q.y, q.z); uv.push(i / nu, j / nv);
+      if (i < nu && j < nv) { const a = j * (nu + 1) + i, b = a + nu + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.Float32BufferAttribute(p, 3));
+    g.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
+    g.setIndex(ix); g.computeVertexNormals();
+    return g;
+  };
+  const merge = list => {
+    const all = list.map(g => g.index ? g.toNonIndexed() : g), g = new T.BufferGeometry();
+    for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2]]) {
+      const out = new Float32Array(all.reduce((t, q) => t + q.attributes[k].array.length, 0));
+      let at = 0;
+      for (const q of all) { out.set(q.attributes[k].array, at); at += q.attributes[k].array.length; }
+      g.setAttribute(k, new T.BufferAttribute(out, n));
+    }
+    return g;
+  };
+
+  // one tepal: follows a spine whose angle from the flower's axis is ang(v)
+  const tepal = (width, ang, cup, wave, phase, curl = 0) => {
+    const N = 34, sp = [[.03, 0]];
+    for (let j = 1; j <= N; j++) { const a = ang((j - .5) / N), l = sp[j - 1]; sp.push([l[0] + Math.sin(a) / N, l[1] + Math.cos(a) / N]); }
+    return surf((u, v) => {
+      const s = u * 2 - 1, j = Math.round(v * N), a = ang(v), b = Math.min(1, v / .48), t = Math.max(0, (v - .48) / .52);
+      const w = width * (.2 + .8 * b * b * (3 - 2 * b)) * Math.pow(1 - t * t, .92); // narrow claw, broad middle, pointed tip
+      const side = phase + (s > 0 ? 2.1 : 0), rip = Math.sin(v * 15 + side) + .5 * Math.sin(v * 31 + side * 3);
+      const h = w * (cup * (1 - .6 * v) * s * s - curl * v * s * s * s * s) + wave * rip * Math.abs(s * s * s) * Math.sin(PI * v) - .028 * Math.exp(-s * s * 60) * (1 - v * .7);
+      return V(sp[j][0] - Math.cos(a) * h, sp[j][1] + Math.sin(a) * h, s * w + curl * .14 * Math.sin(v * 3 + phase) * v * v);
+    }, 18, N);
+  };
+  const shut = v => .2 - .32 * v, wide = v => .26 + 1.3 * Math.pow(v, .95) + .95 * Math.pow(v, 4);
+  const morphing = (w, ph) => {
+    const g = tepal(w * .8, shut, .75, 0, ph), o = tepal(w, wide, .5, .03, ph, .55);
+    g.morphAttributes.position = [o.attributes.position];
+    g.morphAttributes.normal = [o.attributes.normal];
+    return g;
+  };
+  const inner = [0, 2, 4].map(p => morphing(.29, p)), outer = [1, 3, 5].map(p => morphing(.19, p));
+
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c.getContext('2d'); };
+  const paintPetal = (edge, mid, deep, spots) => {
+    const W = 512, H = 1024, x = canvas(W, H), b = canvas(W, H); // x: colour, b: relief. Top of the canvas is the tip
+    x.fillStyle = edge; x.fillRect(0, 0, W, H);
+    b.fillStyle = '#808080'; b.fillRect(0, 0, W, H);
+    // colour spreads from the midrib in many thin soft strokes, so its border is feathered like a real petal
+    for (let i = 0; i < 520; i++) {
+      const q = rnd(-1, 1) * rnd(.35, 1), k = Math.abs(q), top = 90 + k * 330 + rnd(-50, 90);
+      const g = x.createLinearGradient(0, H, 0, top);
+      g.addColorStop(0, (k < .3 ? deep : mid) + '20'); g.addColorStop(.55, (k < .3 ? deep : mid) + '2c'); g.addColorStop(1, mid + '00');
+      x.strokeStyle = g; x.lineWidth = rnd(5, 24); x.beginPath(); x.moveTo(256 + q * 190, H); x.quadraticCurveTo(256 + q * 235, 520, 256 + q * 130, top); x.stroke();
+    }
+    // veins
+    for (let i = 0; i < 64; i++) {
+      const q = (i / 63 * 2 - 1) + rnd(-.01, .01);
+      for (const [c, col, lw] of [[x, i % 3 ? deep + '1e' : '#ffffff30', rnd(.8, 2)], [b, i % 2 ? '#5c5c5c' : '#9a9a9a', 2.5]]) {
+        c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(256 + q * 200, H); c.bezierCurveTo(256 + q * 270, 700, 256 + q * 260, 340, 256 + q * 90, 0); c.stroke();
+      }
+    }
+    let g = x.createLinearGradient(236, 0, 276, 0); g.addColorStop(0, deep + '00'); g.addColorStop(.5, deep + '70'); g.addColorStop(1, deep + '00');
+    x.fillStyle = g; x.fillRect(236, 60, 40, H);
+    // raised freckles, denser toward the throat
+    for (let i = 0; i < spots; i++) {
+      const y = 400 + 520 * Math.sqrt(rnd()), px = 256 + rnd(-1, 1) * rnd(.4, 1) * 185, z = rnd(3, 6.5);
+      x.globalAlpha = rnd(.45, .85); x.fillStyle = '#7d0f38'; x.beginPath(); x.ellipse(px, y, z * .8, z * 1.35, 0, 0, 7); x.fill();
+      b.fillStyle = '#f4f4f4'; b.beginPath(); b.ellipse(px, y, z, z * 1.5, 0, 0, 7); b.fill();
+    }
+    x.globalAlpha = 1;
+    g = x.createLinearGradient(0, H, 0, 760); g.addColorStop(0, '#a9c069'); g.addColorStop(.4, '#cfd99a99'); g.addColorStop(1, '#dfe5b000'); x.fillStyle = g; x.fillRect(0, 760, W, 264);
+    const t = new T.CanvasTexture(x.canvas); t.encoding = T.sRGBEncoding; t.anisotropy = 8;
+    return new T.MeshStandardMaterial({map: t, bumpMap: new T.CanvasTexture(b.canvas), bumpScale: .006, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: .07, roughness: .52, envMapIntensity: .75, side: T.DoubleSide, morphTargets: true, morphNormals: true});
+  };
+  const skins = [paintPetal('#fdf0f3', '#e97a9f', '#c42f63', 110), paintPetal('#fffaf8', '#f8dbe2', '#e9a3b9', 46), paintPetal('#f9d3de', '#dd5f8a', '#ad2553', 120)];
+  const leafSkin = (a, c) => {
+    const x = canvas(256, 512); x.fillStyle = a; x.fillRect(0, 0, 256, 512);
+    for (let i = 0; i < 46; i++) { const q = i / 45 * 2 - 1; x.strokeStyle = i % 2 ? c + '55' : '#d6e8a022'; x.lineWidth = rnd(1, 4); x.beginPath(); x.moveTo(128 + q * 90, 512); x.bezierCurveTo(128 + q * 135, 350, 128 + q * 130, 150, 128 + q * 40, 0); x.stroke(); }
+    x.fillStyle = '#c3d88a88'; x.fillRect(125, 0, 6, 512);
+    const t = new T.CanvasTexture(x.canvas); t.encoding = T.sRGBEncoding; t.anisotropy = 4;
+    return mat('#ffffff', {map: t, roughness: .38});
+  };
+
+  // stamens and pistil, merged so each flower costs few draws
+  const rod = (pts, r) => new T.TubeGeometry(new T.CatmullRomCurve3(pts), 10, r, 6);
+  const fil = [], anth = [];
+  for (let k = 0; k < 6; k++) {
+    const a = k * PI / 3 + .5 + rnd(-.12, .12), c = Math.cos(a), s = Math.sin(a), out = rnd(.29, .38), top = rnd(.7, .8);
+    fil.push(rod([V(c * .03, 0, s * .03), V(c * .07, .36, s * .07), V(c * .19, .6, s * .19), V(c * out, top, s * out)], .0085));
+    // anther: a slim pollen-covered capsule balanced on the filament tip
+    const e = new T.SphereGeometry(1, 14, 12), p = e.attributes.position;
+    for (let i = 0; i < p.count; i++) { const z = p.getZ(i), n = 1 + .12 * Math.sin(i * 12.9) - .28 * Math.exp(-(p.getX(i) ** 2) * 14) * (p.getY(i) > 0 ? 1 : 0); p.setXYZ(i, p.getX(i) * .02 * n, p.getY(i) * .017 * n + z * z * -.012, z * .082); }
+    e.computeVertexNormals(); e.rotateX(rnd(-.5, .5)); e.rotateY(-a + rnd(-.4, .4)); e.translate(c * out, top + .012, s * out); anth.push(e);
+  }
+  for (let k = 0; k < 3; k++) { const q = new T.SphereGeometry(.023, 10, 8); q.translate(.07 + Math.cos(k * 2.094) * .017, .9, Math.sin(k * 2.094) * .017); fil.push(q); }
+  fil.push(rod([V(0, 0, 0), V(0, .5, 0), V(.07, .9, 0)], .013));
+  const filG = merge(fil), anthG = merge(anth), filM = mat('#d5e3a4', {roughness: .45}), anthM = mat('#7c3012', {roughness: 1, envMapIntensity: .4});
+
+  const mid = V(0, .95, 0), tie = V(0, -1.6, 0), flowers = [], green = [], leafy = [];
+  const place = (geo, pos, dir, size, spin) => geo.applyMatrix4(new T.Matrix4().compose(pos, new T.Quaternion().setFromUnitVectors(UP, dir).multiply(new T.Quaternion().setFromAxisAngle(UP, spin)), V(size, size, size)));
+  const polar = (th, ph) => V(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph));
+  const stem = (head, dir) => {
+    const b = V(head.x * .1, tie.y, head.z * .1);
+    green.push(new T.TubeGeometry(new T.CatmullRomCurve3([head, head.clone().addScaledVector(dir, -.5), b, V(-head.x * .28, -2.75 - rnd(0, .25), -head.z * .28)]), 26, .042, 7));
+  };
+  const flower = (th, ph, rad, size, skin) => {
+    const dir = polar(th, ph), pos = mid.clone().addScaledVector(dir, rad), g = new T.Group(), petals = [];
+    g.position.copy(pos);
+    g.quaternion.setFromUnitVectors(UP, dir);
+    g.rotateY(rnd(0, 6));
+    for (let k = 0; k < 6; k++) {
+      const m = add((k % 2 ? inner : outer)[k >> 1], skins[skin], g);
+      m.rotation.set(0, k * PI / 3 + rnd(-.07, .07), rnd(-.1, .1)); m.scale.setScalar(rnd(.94, 1.05)); m.position.y = k % 2 ? .02 : 0; m.updateMorphTargets(); petals.push(m);
+    }
+    const heart = new T.Group(); add(filG, filM, heart); add(anthG, anthM, heart); g.add(heart);
+    all.add(g); stem(pos, dir);
+    flowers.push({g, petals, heart, size, wide: rnd(.8, 1), at: .9 + flowers.length * .16});
+  };
+  flower(.06, 0, 1.62, 1.3, 0);
+  for (let i = 0; i < 5; i++) flower(.72 + rnd(-.04, .04), i * PI * .4 + .02, 1.5 + rnd(-.05, .1), 1.24, [2, 1, 0, 1, 2][i]);
+  for (let i = 0; i < 8; i++) flower(1.28 + rnd(-.05, .05), i * PI / 4 + .38, 1.45 + rnd(-.06, .1), 1.14, i % 3);
+
+  // closed buds peeking out, leaves, tiny white filler flowers
+  const budG = [];
+  for (let i = 0; i < 6; i++) {
+    const dir = polar(rnd(.38, 1.02), i * PI / 3 + .55), pos = mid.clone().addScaledVector(dir, 1.72);
+    for (let k = 0; k < 6; k++) budG.push(place(tepal(.17, shut, .75, 0, 0), pos, dir, .62, k * PI / 3));
+    stem(pos, dir);
+  }
+  add(merge(budG), new T.MeshStandardMaterial({map: skins[0].map, bumpMap: skins[0].bumpMap, bumpScale: .006, roughness: .55, envMapIntensity: .75, side: T.DoubleSide}));
+  for (let i = 0; i < 64; i++) {
+    const dir = polar(Math.acos(1 - .92 * (i + .5) / 64), i * 2.39996);
+    leafy.push(place(tepal(rnd(.1, .15), v => .1 + (.7 + (i % 5) * .22) * v * v, .7, .012, i, .1), mid.clone().addScaledVector(dir, .45), dir, rnd(1.25, 1.65), rnd(0, 6)));
+  }
+  add(merge(leafy.filter((q, i) => i % 3)), leafSkin('#3f6e35', '#1f4420'));
+  add(merge(leafy.filter((q, i) => i % 3 === 0)), leafSkin('#5f8c45', '#33602c'));
+  add(merge(green), mat('#648a48', {roughness: .5}));
+  const dots = new T.InstancedMesh(new T.IcosahedronGeometry(.027, 1), mat('#fffaf6', {roughness: .9}), 340), M = new T.Matrix4();
+  for (let i = 0; i < 340; i++) { const c = i % 17, d = polar(.3 + (c % 4) * .28 + rnd(-.12, .12), c * 2.4 + rnd(-.16, .16)); M.makeTranslation(...mid.clone().addScaledVector(d, rnd(1.72, 1.98)).toArray()); dots.setMatrixAt(i, M); }
+  dots.castShadow = true; all.add(dots);
+
+  // wrapping paper, two layers, and the ribbon
+  const paper = (r1, top, ph, k) => surf((u, v) => {
+    const a = u * 2 * PI, h = top - .22 * Math.cos(a) + .13 * Math.sin(a * 7 + ph);
+    const r = .27 + r1 * Math.pow(v, .8) + .085 * v * Math.sin(a * k + ph) + .14 * Math.pow(v, 7);
+    return V(Math.sin(a) * r, tie.y + v * h, Math.cos(a) * r);
+  }, 168, 22);
+  add(paper(1.12, 2.8, 0, 14), mat('#f49dbb', {roughness: .8}));
+  add(paper(1.33, 2.4, 0, 14), mat('#fff9fa', {roughness: .7, emissive: new T.Color('#ffb3cb').convertSRGBToLinear(), emissiveIntensity: .2}));
+  const silk = mat('#c9185b', {roughness: .35});
+  add(new T.CylinderGeometry(.35, .33, .26, 40, 1, true), silk).position.copy(tie);
+  const bow = new T.Group(); bow.position.set(0, tie.y, .4); all.add(bow);
+  for (const s of [-1, 1]) {
+    add(surf((u, v) => { const x = Math.sin(PI * v), w = .13 + .17 * x; return V(s * .88 * x, (u - .5) * 2 * w + .2 * x, .2 * Math.sin(2 * PI * v) + .06 * x); }, 6, 40), silk, bow);
+    add(surf((u, v) => V(s * (.08 + .46 * v + .05 * Math.sin(v * 7)) + (u - .5) * (.2 + .14 * v), -1.25 * v - (v > .9 ? Math.abs(u - .5) * .3 : 0), .06 + .09 * Math.sin(v * 8 + s)), 8, 30), silk, bow);
+  }
+  const knot = add(new T.SphereGeometry(.15, 20, 14), silk, bow); knot.scale.set(1, 1.05, .75); knot.position.z = .07;
+
+  const fit = () => {
+    const w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); cam.aspect = w / h;
+    const t = Math.tan(cam.fov * PI / 360), d = Math.max(4 / t, 2.45 / (t * cam.aspect)) + .6;
+    cam.position.set(0, d * .2 + .3, d); cam.lookAt(0, .72, 0); cam.updateProjectionMatrix();
+  };
+  const ro = new ResizeObserver(fit); ro.observe(cv); fit();
+
+  let turn = 0, spin = 0, last = null;
+  cv.addEventListener('pointerdown', e => { last = e.clientX; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (last === null) return; spin = (e.clientX - last) * .009; turn += spin; last = e.clientX; });
+  for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, () => last = null);
+
+  const ease = x => { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); };
+  const pose = t => {
+    const up = ease(t / 1.8);
+    all.position.y = -5 * (1 - up);
+    all.rotation.set(.1, turn + (calm ? 0 : Math.sin(t * .35) * .45) - (1 - up) * 2, 0);
+    for (const f of flowers) {
+      const o = ease((t - f.at) / 2.6);
+      f.g.scale.setScalar(f.size * (.62 + .38 * o));
+      f.heart.scale.setScalar(.45 + .55 * o);
+      f.petals.forEach((p, k) => p.morphTargetInfluences[0] = ease((t - f.at - k * .07) / 2.6) * f.wide * (k % 2 ? .94 : 1) + (o === 1 && !calm ? .012 * Math.sin(t * 1.3 + f.at * 9) : 0));
+    }
+    renderer.render(scene, cam);
+  };
+  pose(9); // warm up the shaders while the PIN page is showing
+  return () => {
+    let t = calm ? 9 : 0, was = performance.now();
+    const loop = now => { t += Math.min(.05, (now - was) / 1000); was = now; if (last === null) { turn += spin; spin *= .95; } if ($('#gift').classList.contains('show')) pose(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  };
+}
+}
+</script>
+</body>
+</html>
